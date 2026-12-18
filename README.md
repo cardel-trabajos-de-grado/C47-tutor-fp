@@ -12,6 +12,20 @@ Este repositorio contiene el código del proyecto:
 - **Backend:** API desarrollada con FastAPI y Python.
 - **Infraestructura:** recursos de AWS definidos mediante AWS CDK con Python.
 
+## Ficha del trabajo
+
+| Dato | Detalle |
+|---|---|
+| Trabajo de grado | Diseño y desarrollo de un chatbot basado en inteligencia artificial generativa para apoyar el aprendizaje de programación funcional en Ingeniería de Sistemas de la Universidad del Valle sede Tuluá |
+| Autor | Juan Esteban López Aránzazu |
+| Director | Carlos Andrés Delgado Saavedra |
+| Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
+| Año | 2026 |
+| Repositorios del trabajo | [C47-tutor-fp](https://github.com/cardel-trabajos-de-grado/C47-tutor-fp): tutor de programación funcional, versión descrita en el documento<br>[C47-code-tutor-ai](https://github.com/cardel-trabajos-de-grado/C47-code-tutor-ai): versión anterior, para varios lenguajes |
+| Repositorio original | [JuanLopezAranzazu/tutor-fp](https://github.com/JuanLopezAranzazu/tutor-fp) |
+
+El objetivo general es desarrollar un chatbot que apoye el aprendizaje de programación funcional en el programa de Ingeniería de Sistemas de la sede Tuluá. Una encuesta previa a 30 estudiantes que ya habían aprobado la asignatura orientó el diseño: el 93,3 % dijo que, al menos a veces, entendía la explicación pero no sabía cómo empezar a escribir el código.
+
 ## Contenido
 
 1. [Funcionalidades](#1-funcionalidades)
@@ -22,6 +36,10 @@ Este repositorio contiene el código del proyecto:
 6. [Tecnologías](#6-tecnologías)
 7. [Configuración y ejecución local](#7-configuración-y-ejecución-local)
 8. [Despliegue en AWS](#8-despliegue-en-aws)
+9. [Estructura del repositorio](#9-estructura-del-repositorio)
+10. [Resultados](#10-resultados)
+11. [Limitaciones](#11-limitaciones)
+12. [Licencia](#12-licencia)
 
 ---
 
@@ -364,6 +382,8 @@ erDiagram
 
 Configurar la variable `DATABASE_URL` con la cadena de conexión de Neon.
 
+Los pasos de esta sección y de la siguiente salen del código y no se volvieron a probar.
+
 Desde el directorio del backend:
 
 ```bash
@@ -372,16 +392,20 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
+
+El archivo `requirements-dev.txt` agrega `boto3` y `uvicorn` a las dependencias de `requirements.txt`.
 
 Inicializar el esquema de la base de datos:
 
 ```bash
+export ADMIN_EMAIL="correo-del-administrador"
+export ADMIN_PASSWORD="clave-del-administrador"
 python scripts/init_db.py
 ```
 
-El script aplica el esquema de la base de datos y permite crear el usuario administrador inicial.
+El script aplica el esquema de la base de datos y crea el usuario administrador inicial con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
 
 ### 7.2. Configuración del backend
 
@@ -392,6 +416,15 @@ export DATABASE_URL="postgresql://usuario:clave@host/base"
 export JWT_SECRET="un-secreto-largo"
 export DOCS_BUCKET="nombre-del-bucket"
 ```
+
+También se pueden definir estas variables:
+
+| Variable | Uso |
+|---|---|
+| `BEDROCK_REGION` | Región de Amazon Bedrock |
+| `LLM_MODEL_ID` | Modelo generativo |
+| `EMBED_MODEL_ID` | Modelo de embeddings |
+| `REGISTRATION_CODE` | Código que se pide al registrarse |
 
 Iniciar el servidor:
 
@@ -436,7 +469,7 @@ pnpm build
 
 La infraestructura se define mediante AWS CDK utilizando Python.
 
-El proyecto incluye el script `deploy.sh`, que automatiza las tareas necesarias para preparar y desplegar la aplicación.
+El proyecto incluye el script `deploy.sh`, que automatiza las tareas necesarias para preparar y desplegar la aplicación. El script busca la infraestructura en una carpeta llamada `infra`, mientras que en el repositorio se llama `infrastructure`. Antes de usarlo hay que corregir la variable `INFRA_DIR`.
 
 Desde la raíz del proyecto:
 
@@ -452,3 +485,41 @@ Antes de ejecutar el despliegue, se deben configurar las credenciales de AWS y l
 El script prepara el frontend, configura las dependencias de infraestructura y ejecuta el despliegue mediante AWS CDK.
 
 La infraestructura desplegada incluye los recursos necesarios para publicar el frontend, exponer la API y ejecutar el backend.
+
+---
+
+## 9. Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `backend/app/` | API: chat, recuperación, ingesta, quizzes y autenticación |
+| `backend/schema.sql` | Esquema de la base de datos |
+| `backend/scripts/init_db.py` | Creación del esquema y del administrador |
+| `frontend/src/features/` | Pantallas, agrupadas por funcionalidad |
+| `infrastructure/` | Recursos de AWS en CDK |
+| `docs/screenshots/` | Capturas de pantalla |
+| `deploy.sh` | Guion de despliegue |
+
+## 10. Resultados
+
+El documento del trabajo (capítulo 5) evalúa el prototipo con una encuesta a 20 estudiantes, aplicada después de una demostración:
+
+| Aspecto | Resultado |
+|---|---|
+| Valoraciones favorables de las respuestas del asistente | 78,2 % (172 de 220) |
+| Valoraciones favorables del módulo de quizzes | 68,3 % (82 de 120) |
+| Puntuación promedio en la escala de usabilidad SUS | 76,75 de 100 |
+| Participantes que consideran útil el asistente | 20 de 20 |
+
+Los porcentajes incluyen las respuestas "No la usé". El punto más débil de los quizzes fue la repetición de preguntas: la señalaron 8 de los 17 participantes que respondieron ese ítem.
+
+## 11. Limitaciones
+
+- La evaluación recoge percepciones. No mide el aprendizaje ni verifica por separado la exactitud de las respuestas, según el documento.
+- Los 20 participantes ya habían aprobado la asignatura y la muestra no es probabilística.
+- Cada usuario puede generar 10 quizzes por hora.
+- El repositorio no tiene pruebas de la aplicación. La única que trae, en `infrastructure/tests/`, es la plantilla de CDK.
+
+## 12. Licencia
+
+El repositorio no declara licencia.
