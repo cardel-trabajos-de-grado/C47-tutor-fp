@@ -23,6 +23,7 @@ Este repositorio contiene el código del proyecto:
 | Año | 2026 |
 | Repositorios del trabajo | [C47-tutor-fp](https://github.com/cardel-trabajos-de-grado/C47-tutor-fp): tutor de programación funcional, versión descrita en el documento<br>[C47-code-tutor-ai](https://github.com/cardel-trabajos-de-grado/C47-code-tutor-ai): versión anterior, para varios lenguajes |
 | Repositorio original | [JuanLopezAranzazu/tutor-fp](https://github.com/JuanLopezAranzazu/tutor-fp) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C47-tutor-fp-web/ |
 
 El objetivo general es desarrollar un chatbot que apoye el aprendizaje de programación funcional en el programa de Ingeniería de Sistemas de la sede Tuluá. Una encuesta previa a 30 estudiantes que ya habían aprobado la asignatura orientó el diseño: el 93,3 % dijo que, al menos a veces, entendía la explicación pero no sabía cómo empezar a escribir el código.
 
